@@ -11,5 +11,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("openvpn")
         .version(env!("CARGO_PKG_VERSION"))
         .service(OpenvpnBackend::new("openvpn"))
-        .serve()
+        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
 }
